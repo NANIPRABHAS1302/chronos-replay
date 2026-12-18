@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Chronos Replay</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="eyebrow">TIME-TRAVEL DEBUGGER</p>
+            <h1>Chronos<span> Replay</span></h1>
+          </div>
+        </div>
+        <div class="sidebar-heading">
+          <h2>Runs</h2>
+          <button class="icon-button" id="refresh-runs" type="button" aria-label="Refresh runs">↻</button>
+        </div>
+        <nav id="run-list" class="run-list" aria-label="Recorded runs"></nav>
+        <p class="sidebar-note">Local traces. Deterministic replays.</p>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">REPLAY WORKSPACE</p>
+            <h2 id="run-title">Select a run</h2>
+          </div>
+          <span id="run-status" class="status-badge">Waiting</span>
+        </header>
+
+        <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">EXECUTION TRACE</p>
+              <h3 id="timeline-heading">Step timeline</h3>
+            </div>
+            <span id="step-count" class="muted">No run selected</span>
+          </div>
+          <div id="timeline" class="timeline empty-state">Choose a run to inspect its steps.</div>
+          <section id="step-detail" class="step-detail" aria-live="polite"></section>
+        </section>
+
+        <section class="panel replay-panel" aria-labelledby="replay-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">COUNTERFACTUAL REPLAY</p>
+              <h3 id="replay-heading">Patch a step output</h3>
+            </div>
+            <span id="selected-step-label" class="muted">Select a timeline step</span>
+          </div>
+          <label for="patch-json">Patched output <span class="muted">JSON</span></label>
+          <textarea id="patch-json" spellcheck="false" aria-describedby="patch-help" placeholder='{"key": "replacement value"}'></textarea>
+          <div class="editor-footer">
+            <p id="patch-help" class="muted">Replace the selected step output, then replay downstream steps.</p>
+            <button id="fork-button" class="primary-button" type="button" disabled>Fork &amp; Replay from Step</button>
+          </div>
+        </section>
+
+        <section class="panel diff-panel" aria-labelledby="diff-heading">
+          <div class="panel-heading diff-heading">
+            <div>
+              <p class="eyebrow">OUTPUT COMPARISON</p>
+              <h3 id="diff-heading">Diff viewer</h3>
+            </div>
+            <div class="compare-controls">
+              <label class="sr-only" for="compare-base">Base run</label>
+              <select id="compare-base" aria-label="Base run"></select>
+              <span class="muted">vs</span>
+              <label class="sr-only" for="compare-fork">Fork run</label>
+              <select id="compare-fork" aria-label="Fork run"></select>
+              <button id="compare-button" class="secondary-button" type="button">Compare</button>
+            </div>
+          </div>
+          <div id="diff-view" class="diff-view empty-state">Fork a run or choose two runs to compare.</div>
+        </section>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </body>
+</html>
